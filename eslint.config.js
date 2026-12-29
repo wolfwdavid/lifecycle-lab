@@ -17,6 +17,10 @@ const CORE_SYNTAX = [
 	{
 		selector: 'CallExpression[callee.property.name=/^toLocale/]',
 		message: 'Locale functions differ between machines.'
+	},
+	{
+		selector: "MemberExpression[object.name='Math'][property.name!=/^(floor|sqrt)$/]",
+		message: 'Only Math.floor and Math.sqrt give the same result on every engine here.'
 	}
 ];
 
@@ -24,6 +28,13 @@ const CORE_IMPORTS = {
 	group: ['svelte', 'svelte/*', '$app/*', '**/ui/**'],
 	message: 'Core is framework-free.'
 };
+
+const TRUTH_IMPORTS = {
+	group: ['**/truth.ts'],
+	message: 'Only the generator reads the true effects.'
+};
+
+const GENERATOR_FILES = ['src/lib/core/generator.ts', 'src/lib/core/generator.test.ts'];
 
 export default tseslint.config(
 	{
@@ -87,8 +98,22 @@ export default tseslint.config(
 	{
 		// Core is plain TypeScript: no framework and no UI code.
 		files: ['src/lib/core/**/*.ts'],
+		ignores: GENERATOR_FILES,
+		rules: {
+			'no-restricted-imports': ['error', { patterns: [CORE_IMPORTS, TRUTH_IMPORTS] }]
+		}
+	},
+	{
+		files: GENERATOR_FILES,
 		rules: {
 			'no-restricted-imports': ['error', { patterns: [CORE_IMPORTS] }]
+		}
+	},
+	{
+		// Data, pages, UI and browser tests never see a true effect either.
+		files: ['src/routes/**', 'src/lib/ui/**', 'src/lib/data/**', 'e2e/**'],
+		rules: {
+			'no-restricted-imports': ['error', { patterns: [TRUTH_IMPORTS] }]
 		}
 	}
 );
