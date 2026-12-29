@@ -1,6 +1,6 @@
 # lifecycle-lab
 
-A lab for measuring programs aimed at people, over an invented population, running in the browser. Today it is an empty shell: one page, built and deployed through the same checks every later change will pass. It was not checked with a screen reader or in browsers other than Chromium. All data is invented, and no program here was run at any organisation.
+A lab for measuring programs aimed at people, over an invented population, running in the browser. Today the page lists 12 invented programs (segment, trigger, touch, outcome) and a sample of an invented population of 6,000 ids. The data comes from a seeded generator in this repo and is pinned by a test; no measurement is shown yet. It was not checked with a screen reader or in browsers other than Chromium. All data is invented, and no program here was run at any organisation.
 
 Live: https://wolfwdavid.github.io/lifecycle-lab/
 
